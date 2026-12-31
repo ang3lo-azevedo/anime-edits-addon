@@ -419,7 +419,7 @@ def main():
             raise ValueError(f"no files for {name}")
         season = len(seasons) + 1
         label = {"naruto": "Naruto", "shippuden": "Naruto Shippuden", "boruto": "Boruto"}[part]
-        poster = f"{POSTERS}/seasons/{META}/{arc}.jpg" if arc in ARC_POSTERS else f"https://images.metahub.space/poster/medium/{SHOWS[part]}/img"
+        poster = f"{POSTERS}/seasons/{META}/{arc}.jpg?v=2" if arc in ARC_POSTERS else f"https://images.metahub.space/poster/medium/{SHOWS[part]}/img"
         seasons.append({"season": season, "name": name, "overview": f"{row[2]} • {label} {row[4].replace('Ep. ', '')}", "poster": poster})
         for n, episodes in zip(cuts, spread(numbers(row[4]), len(cuts))):
             info = known.get((arc, n), [""] * 11)
@@ -471,7 +471,7 @@ def main():
         if not there:
             continue
         note = f" • Missing in its links: {', '.join(gone)}" if gone else ""
-        cut_seasons.append({"season": len(cut_seasons) + 1, "name": name, "overview": f"Ch. {chapters} • Boruto {episodes}{note}", "poster": f"{POSTERS}/seasons/{META_BORUCUT}/{key(name)}.jpg"})
+        cut_seasons.append({"season": len(cut_seasons) + 1, "name": name, "overview": f"Ch. {chapters} • Boruto {episodes}{note}", "poster": f"{POSTERS}/seasons/{META_BORUCUT}/{key(name)}.jpg?v=2"})
         for n, eps in zip(range(first, last + 1), spread(numbers(episodes), last - first + 1)):
             if n not in cut:
                 continue
@@ -506,7 +506,7 @@ def main():
         guide_videos.extend({**v, "season": len(guide_seasons), "episode": n} for n, v in enumerate(episodes, 1))
 
     poster = lambda show: f"{art}/poster/medium/{show}/img"
-    waves = {"season": 1, "name": "Land of Waves", "overview": "Ch. 1-33 • Naruto 1-19", "poster": f"{POSTERS}/{META_RESEALED}.jpg"}
+    waves = {"season": 1, "name": "Land of Waves", "overview": "Ch. 1-33 • Naruto 1-19", "poster": f"{POSTERS}/{META_RESEALED}.jpg?v=2"}
     last = {"id": "nr_the_last", "title": film["name"], "released": film["released"], "overview": film.get("description", ""), "thumbnail": f"{art}/background/medium/{THE_LAST_ID}/img"}
     # Boruto's own episode, so that other addons have streams for it.
     boruto = anime["boruto"][38]
@@ -527,7 +527,7 @@ def main():
             **base,
             "id": META_GUIDE,
             "name": "Naruto Watch Guide",
-            "poster": f"{POSTERS}/{META_GUIDE}.jpg",
+            "poster": f"{POSTERS}/{META_GUIDE}.jpg?v=2",
             "background": f"{art}/background/medium/{SHOWS['shippuden']}/img",
             "description": "Naruto without filler from start to finish, in the order of the Naruto watch guide: Naruto Resealed, NaruCannon Recut, The Last, Sarada Uchiha and BoruCut, which is only subbed.",
             "releaseInfo": "2002-2023",
@@ -539,7 +539,7 @@ def main():
             **base,
             "id": META,
             "name": "Naruto (NaruCannon Recut)",
-            "poster": f"{POSTERS}/{META}.jpg",
+            "poster": f"{POSTERS}/{META}.jpg?v=2",
             "background": f"{art}/background/medium/{SHOWS['shippuden']}/img",
             "description": "All of Naruto and Shippuden without filler, recaps or long flashbacks, in regular-length episodes: 55 hours shorter. Subbed or dubbed. A fan edit.",
             "releaseInfo": "2002-2017",
@@ -551,7 +551,7 @@ def main():
             **base,
             "id": META_RESEALED,
             "name": "Naruto Resealed",
-            "poster": f"{POSTERS}/{META_RESEALED}.jpg",
+            "poster": f"{POSTERS}/{META_RESEALED}.jpg?v=2",
             "background": f"{art}/background/medium/{SHOWS['naruto']}/img",
             "description": "Naruto's first arc, Land of Waves, without filler and padding and with both audio tracks, by a sister project of One Pace. The Naruto watch guide starts here and goes on with NaruCannon Recut from Chūnin Exams. A fan edit, as a torrent.",
             "releaseInfo": "2002",
@@ -563,7 +563,7 @@ def main():
             **base,
             "id": META_BORUCUT,
             "name": "BoruCut",
-            "poster": f"{POSTERS}/{META_BORUCUT}.jpg",
+            "poster": f"{POSTERS}/{META_BORUCUT}.jpg?v=2",
             "background": f"{art}/background/medium/{SHOWS['boruto']}/img",
             "description": "Boruto with only what is in the manga, about 15 hours instead of 112. In Japanese, with English subtitles in the picture. Some episodes of the last arc are missing in its links. A fan edit.",
             "releaseInfo": "2017-2023",

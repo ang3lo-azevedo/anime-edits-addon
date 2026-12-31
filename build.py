@@ -25,7 +25,7 @@ SITE = "https://ang3lo-azevedo.github.io/anime-edits-addon"
 SHOWS = ("naruto", "bleach", "dragon-ball", "black-clover", "berserk", "recuts")
 MANIFEST = {
     "id": "io.github.ang3lo-azevedo.anime-edits",
-    "version": "2.0.3",
+    "version": "2.0.4",
     "name": "Anime Edits",
     "description": "Fan edits of anime without filler, and watch guides: Naruto, Bleach, Dragon Ball, Black Clover, Berserk, "
     "Yu Yu Hakusho, Undead Unluck and Fist of the North Star. Lists One Piece's too, which need their own addons. Unofficial.",

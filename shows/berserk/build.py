@@ -247,7 +247,7 @@ def publish(every, prefix, manifest):
 def arc_poster(arc, other):
     """The arc's own poster (AIOStreams-config/scripts/edit_posters.py), or else another"""
     name = re.sub(r"[^a-z0-9]+", "_", re.sub("['’]", "", arc.lower())).strip("_")
-    return f"{POSTERS}/seasons/berserkkai/{name}.jpg" if name in ARC_POSTERS else other
+    return f"{POSTERS}/seasons/berserkkai/{name}.jpg?v=2" if name in ARC_POSTERS else other
 
 
 def guide():
@@ -287,7 +287,7 @@ def guide():
         "type": "series",
         "name": "Berserk Watch Guide",
         "genres": ["Animation", "Action", "Fantasy", "Horror"],
-        "poster": f"{POSTERS}/{META_GUIDE}.jpg",
+        "poster": f"{POSTERS}/{META_GUIDE}.jpg?v=2",
         "background": f"{ART}/background/medium/{BERSERK}/img",
         "logo": f"{ART}/logo/medium/{BERSERK}/img",
         "description": "The 1997 series, with streams from your other addons, then The Dark Age, ARCHE's fan-animated continuation of it, with two episodes so far. For one edit closer to the manga instead, in English, see Berserk Kai.",
@@ -295,7 +295,7 @@ def guide():
         "links": [{"name": "ARCHE on YouTube", "category": "Links", "url": CHANNEL}],
         "seasons": [
             {"season": 1, "name": "Berserk (1997)", "overview": "The Black Swordsman, then the Golden Age up to the Eclipse. With streams from your other addons.", "poster": f"{ART}/poster/medium/{BERSERK}/img"},
-            {"season": 2, "name": "The Dark Age", "overview": "A fan animation by ARCHE, in the style of the 1997 series. Not finished.", "poster": f"{POSTERS}/seasons/berserkguide/the_dark_age.jpg"},
+            {"season": 2, "name": "The Dark Age", "overview": "A fan animation by ARCHE, in the style of the 1997 series. Not finished.", "poster": f"{POSTERS}/seasons/berserkguide/the_dark_age.jpg?v=2"},
         ],
         "videos": videos,
     }
@@ -347,7 +347,7 @@ def main():
         "type": "series",
         "name": "Berserk Kai",
         "genres": ["Animation", "Action", "Fantasy", "Horror"],
-        "poster": f"{POSTERS}/{META}.jpg",
+        "poster": f"{POSTERS}/{META}.jpg?v=2",
         "background": f"{ART}/background/medium/{BERSERK}/img",
         "logo": f"{ART}/logo/medium/{BERSERK}/img",
         "description": "Berserk closer to the manga, in 26 episodes: the 1997 series, the Golden Age films, the 2016 series, the Memorial Edition and fan animations put together, from the Black Swordsman to the Eclipse. In English, with English subtitles in the picture. A fan edit.",

@@ -315,7 +315,7 @@ def yuyu(files, media, anime, tabs):
 
     seasons, videos = [], []
     for season, (arc, tab) in enumerate(YUYU_ARCS + [("OVAs", None)], 1):
-        seasons.append({"season": season, "name": arc, "poster": f"{POSTERS}/seasons/{YUYU}/{re.sub(' ', '_', arc.lower())}.jpg"})
+        seasons.append({"season": season, "name": arc, "poster": f"{POSTERS}/seasons/{YUYU}/{re.sub(' ', '_', arc.lower())}.jpg?v=2"})
         rows = [(row, "", 0) for row in tabs[tab]] if tab else [(row, text, near) for _, t, text, near in YUYU_OVAS for row in tabs[t]]
         for row, text, near in rows:
             # "Dark Tournament (V1) 05", "Three Kings 04 (V1) (Extended)"
@@ -347,7 +347,7 @@ def yuyu(files, media, anime, tabs):
         "type": "series",
         "name": "Yu Yu Hakusho Pace",
         "genres": ["Animation", "Action", "Fantasy"],
-        "poster": f"{POSTERS}/{YUYU}.jpg",
+        "poster": f"{POSTERS}/{YUYU}.jpg?v=2",
         **art(YUYU_ID),
         "description": "All of Yu Yu Hakusho without filler and padding, closer to the manga, with the three OVAs. In English, by Hydrus. A fan edit.",
         "releaseInfo": "2024-2025",
@@ -395,7 +395,7 @@ def unluck(files, media, anime, rows):
         "type": "series",
         "name": "Unpad Undead Unluck",
         "genres": ["Animation", "Action", "Comedy", "Fantasy"],
-        "poster": f"{POSTERS}/{UNLUCK}.jpg",
+        "poster": f"{POSTERS}/{UNLUCK}.jpg?v=2",
         **art(UNLUCK_ID),
         "description": "Undead Unluck without the recaps, repeated scenes and padding, in 24 episodes. Subbed or dubbed, by gabby5202, who is now making a second version of it. A fan edit.",
         "releaseInfo": "2024-",
@@ -433,12 +433,12 @@ def fist(found, media, anime):
         "type": "series",
         "name": "Fist of the North Star Recut",
         "genres": ["Animation", "Action", "Drama"],
-        "poster": f"{POSTERS}/{FIST}.jpg",
+        "poster": f"{POSTERS}/{FIST}.jpg?v=2",
         **art(FIST_ID),
         "description": "The first series, 109 episodes, in 76: without what was not in the manga. In Japanese, with English subtitles. A fan edit, as a torrent.",
         "releaseInfo": "1984-1987",
         "links": [{"name": "Fist of the North Star Recut on Nyaa", "category": "Links", "url": f"https://nyaa.si/view/{FIST_TORRENT}"}],
-        "seasons": [{"season": n, "name": f"Part {n}", "poster": f"{POSTERS}/seasons/{FIST}/part_{n}.jpg"} for n in range(1, len(FIST_PARTS) + 1)],
+        "seasons": [{"season": n, "name": f"Part {n}", "poster": f"{POSTERS}/seasons/{FIST}/part_{n}.jpg?v=2"} for n in range(1, len(FIST_PARTS) + 1)],
         "videos": videos,
     }
 

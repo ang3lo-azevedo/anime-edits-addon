@@ -105,7 +105,7 @@ def with_stills(videos, found):
 def arc_poster(arc, other):
     """The arc's own poster (AIOStreams-config/scripts/edit_posters.py), or else another"""
     name = re.sub(r"[^a-z0-9]+", "_", re.sub("['’]", "", arc.lower())).strip("_")
-    return f"{POSTERS}/seasons/bleach/{name}.jpg" if name in ARC_POSTERS else f"{POSTERS}/hollowedbleach.jpg" if arc in ("Specials", "Alternate versions (EX)") else other
+    return f"{POSTERS}/seasons/bleach/{name}.jpg?v=2" if name in ARC_POSTERS else f"{POSTERS}/hollowedbleach.jpg?v=2" if arc in ("Specials", "Alternate versions (EX)") else other
 
 
 def summaries(imdb):
@@ -394,7 +394,7 @@ def main():
         # The guide gets shorter when one Concentrated Bleach episode replaces two of Hollowed's
         if len(videos) < published(meta) - 5:
             raise ValueError(f"only {len(videos)} episodes of {name}, {published(meta)} before")
-        preview = {**base, "id": meta, "name": name, "poster": f"{POSTERS}/{meta}.jpg", "description": text, "releaseInfo": years}
+        preview = {**base, "id": meta, "name": name, "poster": f"{POSTERS}/{meta}.jpg?v=2", "description": text, "releaseInfo": years}
         write(f"catalog/series/{meta}.json", {"metas": [preview]})
         write(f"meta/series/{meta}.json", {"meta": {**preview, "links": links, "seasons": seasons, "videos": videos}})
         out.append((meta, name))

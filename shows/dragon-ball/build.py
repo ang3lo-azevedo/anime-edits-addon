@@ -180,7 +180,7 @@ def arc_poster(edit, arc, other):
     # The watch guide's "Dragon Ball Z: Cell Saga"
     show, _, name = arc.rpartition(": ")
     edit = {"Dragon Ball": "dragonballrecut", "Dragon Ball Z": "dragonballzrecut"}.get(show, edit)
-    return f"{POSTERS}/seasons/{edit}/{name.lower().replace(' ', '_')}.jpg" if name in ARC_POSTERS.get(edit, []) else other
+    return f"{POSTERS}/seasons/{edit}/{name.lower().replace(' ', '_')}.jpg?v=2" if name in ARC_POSTERS.get(edit, []) else other
 
 
 def show(imdb):
@@ -447,7 +447,7 @@ def main():
         before = published(meta)
         if not videos or len(videos) < before - 3:
             raise ValueError(f"only {len(videos)} episodes of {name}, {before} before")
-        preview = {"id": meta, "type": "series", "name": name, "genres": ["Animation", "Action", "Adventure"], "poster": f"{POSTERS}/{meta}.jpg", "background": f"{ART}/background/medium/{imdb}/img", "logo": f"{ART}/logo/medium/{imdb}/img", "description": text, "releaseInfo": years}
+        preview = {"id": meta, "type": "series", "name": name, "genres": ["Animation", "Action", "Adventure"], "poster": f"{POSTERS}/{meta}.jpg?v=2", "background": f"{ART}/background/medium/{imdb}/img", "logo": f"{ART}/logo/medium/{imdb}/img", "description": text, "releaseInfo": years}
         write(f"catalog/series/{meta}.json", {"metas": [preview]})
         write(f"meta/series/{meta}.json", {"meta": {**preview, "links": links, "seasons": seasons, "videos": videos}})
         out.append((meta, name))
