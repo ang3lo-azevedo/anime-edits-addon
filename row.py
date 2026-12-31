@@ -12,7 +12,7 @@ import urllib.request
 GUIDE = "https://one-pace-guide.nos4a2.workers.dev"
 ONE_PACE = "https://cdn.jsdelivr.net/gh/6ip/onepace-assets-prm@main/public"
 # Drawn by scripts/edit_posters.py of AIOStreams-config, as the show's own would look the same for several of them
-POSTER = "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/{}.jpg?v=2"
+POSTER = "https://raw.githubusercontent.com/ang3lo-azevedo/AIOStreams-config/main/anime-edits/posters/{}.jpg?v=3"
 METAHUB = "https://images.metahub.space/poster/medium/{}/img"
 
 # anime -> (id in its addon, name, poster, description)

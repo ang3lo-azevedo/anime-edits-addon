@@ -230,7 +230,7 @@ def main():
     def add(name, about, entries, arc=""):
         if entries:
             arc = re.sub(r"[^a-z]+", "_", re.sub("['’]", "", arc.lower())).strip("_")
-            poster = f"{POSTERS}/seasons/{META}/{arc}.jpg?v=2" if arc in ARC_POSTERS else f"{ART}/poster/medium/{CLOVER}/img"
+            poster = f"{POSTERS}/seasons/{META}/{arc}.jpg?v=3" if arc in ARC_POSTERS else f"{ART}/poster/medium/{CLOVER}/img"
             seasons.append({"season": len(seasons) + 1, "name": name, "overview": about, "poster": poster})
             videos.extend({**v, "season": len(seasons), "episode": n} for n, v in enumerate(entries, 1))
 
@@ -288,7 +288,7 @@ def main():
         "type": "series",
         "name": "Black Clover Pace",
         "genres": ["Animation", "Action", "Fantasy"],
-        "poster": f"{POSTERS}/{META}.jpg?v=2",
+        "poster": f"{POSTERS}/{META}.jpg?v=3",
         "background": f"{ART}/background/medium/{CLOVER}/img",
         "logo": f"{ART}/logo/medium/{CLOVER}/img",
         "description": "Black Clover without filler and padding, closer to the manga. Subbed or dubbed. Still being made: after its last episode, the original series goes on here without the filler. A fan edit.",
