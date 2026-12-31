@@ -108,6 +108,16 @@ def size_of(file):
         return None
 
 
+def known_sizes():
+    """{Drive file: bytes} from the last build, as asking for hundreds of files every day can count towards Google's limit"""
+    try:
+        return json.loads(get(f"{SITE}/drive.json"))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        return {}
+
+
 def bdecode(data, i=0):
     """(value, end); dictionaries keep the bytes of their "info" for the hash."""
     c = data[i:i + 1]
@@ -356,9 +366,9 @@ def main():
             folders = [c["path"] for c in pixeldrain(f"/{root}") if c["type"] == "dir"]
             for files in pool.map(pixeldrain, folders):
                 found += [("Pixeldrain", language, "https://pixeldrain.net/api/filesystem" + urllib.parse.quote(c["path"]), c["name"], c["file_size"]) for c in files if c["type"] == "file"]
-        on_drive = drive_files(pool)
+        on_drive, known = drive_files(pool), known_sizes()
         with ThreadPoolExecutor(24) as many:
-            sizes = list(many.map(lambda f: size_of(f[2]), on_drive))
+            sizes = list(many.map(lambda f: known.get(f[2]) or size_of(f[2]), on_drive))
         found += [(q, lang, download_url(f, n), n, size) for (q, lang, f, n), size in zip(on_drive, sizes) if size != 0]
         blocked = sorted({n for (_, _, _, n), size in zip(on_drive, sizes) if size == 0})
         exact = {n: size for (q, _, _, n), size in zip(on_drive, sizes) if q == "AV1"}
@@ -379,6 +389,8 @@ def main():
             elif not size and place in media:
                 found[i] = (quality, language, url, name, media[place][0])
     write_media(media)
+    ids = {re.search(r"[?&]id=([^&]+)", url)[1]: size for quality, _, url, _, size in found if quality != "Pixeldrain" and size}
+    write("drive.json", json.dumps(ids).encode())
 
     files = {}
     for quality, language, url, name, size in found:
