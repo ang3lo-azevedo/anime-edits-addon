@@ -1,0 +1,81 @@
+name: Publish
+
+# Every day: build each show from its project's folders, put them together and publish the addon to
+# GitHub Pages. A show that cannot be read keeps its last good version, and its job fails.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        show: [naruto, bleach, dragon-ball, black-clover, berserk, recuts]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      # ffprobe, which reads the details of new files
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - run: python3 -I "shows/$SHOW/build.py"
+        env:
+          SHOW: ${{ matrix.show }}
+      - run: tar -cf show.tar "shows/$SHOW/dist"
+        env:
+          SHOW: ${{ matrix.show }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: show-${{ matrix.show }}
+          path: show.tar
+          retention-days: 1
+
+  build:
+    needs: show
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: show-*
+          path: built
+      - run: for f in built/*/show.tar; do if [ -e "$f" ]; then tar -xf "$f"; fi; done
+      - run: python3 -I build.py --merge
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      # GitHub stops schedules after 60 days without commits; this restarts the count.
+      - run: gh workflow enable publish.yml -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  deploy:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
