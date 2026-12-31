@@ -25,11 +25,11 @@ SITE = "https://ang3lo-azevedo.github.io/anime-edits-addon"
 SHOWS = ("naruto", "bleach", "dragon-ball", "black-clover", "berserk", "recuts")
 MANIFEST = {
     "id": "io.github.ang3lo-azevedo.anime-edits",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "name": "Anime Edits",
     "description": "Fan edits of anime without filler, and watch guides: Naruto, Bleach, Dragon Ball, Black Clover, Berserk, "
     "Yu Yu Hakusho, Undead Unluck and Fist of the North Star. Lists One Piece's too, which need their own addons. Unofficial.",
-    "logo": "https://images.metahub.space/logo/medium/tt0409591/img",
+    "logo": f"{SITE}/icon.png",
 }
 
 
@@ -128,7 +128,8 @@ def merge():
         "idPrefixes": wrapped,
         "catalogs": [],
     })  # fmt: skip
-    shutil.copy(ROOT / "index.html", OUT / "index.html")
+    for file in ("index.html", "icon.png"):
+        shutil.copy(ROOT / file, OUT / file)
     print(f"{len(metas)} edits and guides, {len(list(OUT.glob('stream/series/*')))} episodes with streams, {len(list(OUT.glob('torrents/stream/series/*')))} with torrents")
 
 
