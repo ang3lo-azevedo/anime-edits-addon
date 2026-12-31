@@ -1,13 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#d6246e"/></linearGradient>
-    <clipPath id="top"><path d="M0 0 H512 V150 L0 350 Z"/></clipPath>
-    <clipPath id="bottom"><path d="M0 350 L512 150 V512 H0 Z"/></clipPath>
+    <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <!-- a play button, cut in two -->
-  <g fill="#fff" stroke="#fff" stroke-width="36" stroke-linejoin="round">
-    <g transform="translate(-12 -14)"><path clip-path="url(#top)" d="M184 136 V376 L384 256 Z"/></g>
-    <g transform="translate(12 14)"><path clip-path="url(#bottom)" d="M184 136 V376 L384 256 Z"/></g>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="url(#g)"/>
+    <!-- a strip of film -->
+    <rect x="236" y="160" width="300" height="192" rx="10" fill="#2a1030"/>
+    <g fill="#ffd9c7"><rect x="262" y="174" width="26" height="20" rx="5"/><rect x="262" y="318" width="26" height="20" rx="5"/><rect x="312" y="174" width="26" height="20" rx="5"/><rect x="312" y="318" width="26" height="20" rx="5"/><rect x="362" y="174" width="26" height="20" rx="5"/><rect x="362" y="318" width="26" height="20" rx="5"/><rect x="412" y="174" width="26" height="20" rx="5"/><rect x="412" y="318" width="26" height="20" rx="5"/><rect x="462" y="174" width="26" height="20" rx="5"/><rect x="462" y="318" width="26" height="20" rx="5"/><rect x="512" y="174" width="26" height="20" rx="5"/><rect x="512" y="318" width="26" height="20" rx="5"/></g>
+    <rect x="262" y="206" width="270" height="100" rx="8" fill="#ffd9c7"/>
+    <path d="M400 226 V286 L452 256 Z" fill="#d6246e" stroke="#d6246e" stroke-width="10" stroke-linejoin="round"/>
+    <!-- scissors cutting it -->
+    <g stroke="#2a1030" stroke-width="58" stroke-linecap="round" fill="none" opacity=".35"><path d="M150 330 L372 126 M150 182 L372 386"/></g>
+    <g stroke="#fff" fill="none" stroke-linecap="round">
+      <path d="M150 330 L372 126 M150 182 L372 386" stroke-width="36"/>
+      <circle cx="112" cy="364" r="48" stroke-width="30"/><circle cx="112" cy="148" r="48" stroke-width="30"/>
+    </g>
+    <circle cx="231" cy="256" r="11" fill="#d6246e"/>
   </g>
 </svg>
